@@ -1,0 +1,23 @@
+{% extends "layout.html" %}
+{% block title %}Buscar reservas{% endblock %}
+{% block content %}
+<h2>Buscar reservas por usuario</h2>
+<form method="POST">
+    <input type="text" name="username" placeholder="Nombre de usuario">
+    <button type="submit">Buscar</button>
+</form>
+<p style="color:red">{{ error }}</p>
+
+<table>
+<tr><th>ID</th><th>Recurso</th><th>Inicio</th><th>Fin</th><th>Estado</th></tr>
+{% for r in resultados %}
+<tr>
+    <td>{{ r[0] }}</td>
+    <td>{{ r[1] }}</td>
+    <td>{{ r[2] }}</td>
+    <td>{{ r[3] }}</td>
+    <td>{{ r[4] }}</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
